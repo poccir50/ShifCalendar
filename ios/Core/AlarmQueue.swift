@@ -19,7 +19,7 @@ struct QueueResult {
         self.ledger = ledger
         self.persist = persist
     }
-    func reconcile(_ proposed: [AlarmItem], backend: AlarmBackend, legacy: Set<UUID>,
+    func reconcile(_ proposed: [AlarmItem], backend: AlarmBackend, legacy: Set<UUID>, now: Date = Date(),
                    keepActive: (AlarmItem) -> Bool) async throws -> QueueResult {
         let desired = Dictionary(uniqueKeysWithValues: proposed.map { ($0.id, $0) })
         var live = try backend.live()
@@ -32,7 +32,9 @@ struct QueueResult {
                 }
                 continue
             }
-            if active && keepActive(old) { continue }
+            // At the firing boundary AlarmKit can still report "scheduled" briefly.
+            let justDue = (0...90).contains(now.timeIntervalSince(old.date))
+            if (active || justDue) && keepActive(old) { continue }
             do { try backend.remove(id); live.removeValue(forKey: id) }
             catch { errors.append(error.localizedDescription) }
         }
@@ -41,8 +43,14 @@ struct QueueResult {
             let id = item.id
             if live[id] == true && keepActive(item) { continue }
             if live[id] != nil && ledger[id] == item { continue }
+            var fallback: AlarmItem?
             do {
-                if live[id] != nil { try backend.remove(id); live.removeValue(forKey: id) }
+                if live[id] != nil {
+                    let old = ledger[id]
+                    try backend.remove(id)
+                    live.removeValue(forKey: id)
+                    if old?.date == item.date { fallback = old }
+                }
                 // Journal before the async call. An interrupted write can be recovered from the OS list.
                 ledger[id] = item
                 persist(ledger)
@@ -56,11 +64,21 @@ struct QueueResult {
                     guard let later else { break }
                     try backend.remove(later.id)
                     live.removeValue(forKey: later.id)
+                    fallback = later
                     try await backend.install(item)
                 }
                 live[id] = false
             } catch {
                 errors.append("\(item.title) · \(error.localizedDescription)")
+                // Preserve an already valid firing time if a sound change or capacity swap fails.
+                if let fallback {
+                    do {
+                        ledger[fallback.id] = fallback
+                        persist(ledger)
+                        try await backend.install(fallback)
+                        live[fallback.id] = false
+                    } catch { errors.append(error.localizedDescription) }
+                }
                 break
             }
         }

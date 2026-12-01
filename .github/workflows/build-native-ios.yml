@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: shiftmate-ios-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -32,3 +32,5 @@ jobs:
           retention-days: 60
       - name: Launch app on an iPhone simulator
         run: bash ios/ci.sh simulator
+      - name: Test calendar navigation, persistence and system alarm scheduling
+        run: bash ios/ci.sh ui

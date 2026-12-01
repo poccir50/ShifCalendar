@@ -73,13 +73,14 @@ try expect(state == (try JSONDecoder().decode(WorkState.self,from:JSONEncoder().
     var items: [UUID:Bool] = [:]
     var adds = 0, cancels = 0, limit = 2
     var failRemoval: UUID?, failInstall: UUID?
+    var rejectTitle: String?
     func live() throws -> [UUID:Bool] { items }
     func remove(_ id: UUID) throws {
         if failRemoval == id { throw AppIssue("cancel failed") }
         cancels += 1; items.removeValue(forKey:id)
     }
     func install(_ item: AlarmItem) async throws {
-        if failInstall == item.id { throw AppIssue("install failed") }
+        if failInstall == item.id || item.title == rejectTitle { throw AppIssue("install failed") }
         guard items.count < limit else { throw QueueError.full }
         items[item.id] = false; adds += 1
     }
@@ -98,6 +99,8 @@ try expect(state == (try JSONDecoder().decode(WorkState.self,from:JSONEncoder().
     try expect(fake.adds == 2 && fake.cancels == 0, "idempotent sync")
     let near = try await sync([a,b,c])
     try expect(near.scheduled.map(\.id) == [a.id,b.id] && near.firstMissing?.id == c.id, "limit prioritizes nearest")
+    let due = try await queue.reconcile([b,c],backend:fake,legacy:[],now:a.date.addingTimeInterval(1),keepActive:{ _ in true })
+    try expect(due.scheduled.contains(a), "foreground refresh at the firing boundary preserves the due alarm")
     fake.items[a.id] = true
     _ = try await sync([b,c])
     try expect(fake.items[a.id] == true,"snooze preserved")
@@ -113,6 +116,10 @@ try expect(state == (try JSONDecoder().decode(WorkState.self,from:JSONEncoder().
     let afterRestart = AlarmQueue(ledger:saved) { saved = $0 }
     let result = try await afterRestart.reconcile([a,c],backend:fake,legacy:[],keepActive:{ _ in true })
     try expect(result.firstMissing == nil && result.scheduled.count == 2, "restart and retry")
+    let changed = AlarmItem(id:a.id,date:a.date,title:"changed",kind:a.kind,sound:"new.caf",snooze:10)
+    fake.rejectTitle = "changed"
+    let rollback = try await afterRestart.reconcile([changed,c],backend:fake,legacy:[],keepActive:{ _ in true })
+    try expect(rollback.scheduled.contains(a) && rollback.firstMissing == changed && rollback.issue != nil, "failed edit restores prior valid firing time")
 }
 try await queueTests(planned)
 print("PASS \(assertions) assertions · A조 2027: 주간 123, 야간 113, 휴무 129 · calendar, backup and alarm queue")

@@ -133,7 +133,7 @@ struct BackupDocument: FileDocument {
                 var work = plan
                 if let pending = test, pending.date > now { work.insert(pending, at: 0) }
                 else if let old = queue.ledger[AlarmItem.testID], old.date > now, live[old.id] != nil { work.insert(old, at: 0) }
-                let result = try await queue.reconcile(work, backend: system, legacy: legacyIDs) { item in
+                let result = try await queue.reconcile(work, backend: system, legacy: legacyIDs, now: now) { item in
                     switch item.kind {
                     case .test: return true
                     case .wake:

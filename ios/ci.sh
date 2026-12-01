@@ -43,6 +43,10 @@ for rt in sorted((s for s in d if ".iOS-" in s),key=lambda s:tuple(map(int,s.spl
         sleep 5
         # terminate succeeds only if launch left a running application.
         xcrun simctl terminate "$udid" "$appid"
+        echo "$udid" > "$out/simulator.udid"
+        ;;
+    ui)
+        udid="$(cat "$out/simulator.udid")"
         xcodebuild "${project[@]}" -configuration Debug -destination "platform=iOS Simulator,id=$udid" \
             -parallel-testing-enabled NO -resultBundlePath "$out/UITests.xcresult" test
         ;;

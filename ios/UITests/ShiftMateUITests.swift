@@ -8,7 +8,7 @@ final class ShiftMateUITests: XCTestCase {
         app.launch()
     }
 
-    func testCalendarNavigationAndPersistentPersonalEvent() throws {
+    func test01CalendarNavigationAndPersistentPersonalEvent() throws {
         XCTAssertTrue(app.navigationBars["근무 캘린더"].waitForExistence(timeout: 15))
         app.buttons["다음 달"].tap()
         app.buttons["이전 달"].tap()
@@ -35,10 +35,10 @@ final class ShiftMateUITests: XCTestCase {
         app.buttons["취소"].tap()
         app.tabBars.buttons["설정"].tap()
         app.buttons["연도별 회사 달력"].tap()
-        XCTAssertTrue(app.buttons.containing(.staticText, identifier: "2027년").firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["sheet.2027"].waitForExistence(timeout: 5))
     }
 
-    func testAlarmPermissionAndRealSystemReservations() throws {
+    func test02AlarmPermissionAndRealSystemReservations() throws {
         app.tabBars.buttons["알람"].tap()
         let toggle = app.switches["wake.enabled"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 8))

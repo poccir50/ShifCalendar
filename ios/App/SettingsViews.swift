@@ -89,7 +89,7 @@ struct YearsView: View {
                 ForEach(store.data.years.keys.sorted(),id:\.self) { y in
                     NavigationLink { YearEditor(year: y) } label: {
                         VStack(alignment:.leading) { Text("\(y)년"); Text(store.data.years[y]?.through.map { "\($0)까지 확인" } ?? "확인 전").font(.caption).foregroundStyle(.secondary) }
-                    }
+                    }.accessibilityIdentifier("sheet.\(y)")
                 }
             }
             Section("새 연도") {
