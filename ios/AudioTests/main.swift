@@ -15,12 +15,15 @@ func verifyImportedSound() throws {
             tone.floatChannelData![0][i] = 0.25 * sin(Float(i) * 2 * .pi * 440 / Float(rate))
         }
         try input.write(from: tone)
+        input.close()
     }
+    let sourceFrames = try AVAudioFile(forReading: source).length
+    guard sourceFrames == AVAudioFramePosition(frames) else { throw AppIssue("WAV fixture frames: \(sourceFrames)") }
     let file = try SoundFiles.url(SoundFiles.importFile(source))
     defer { try? manager.removeItem(at: file) }
     let audio = try AVAudioFile(forReading: file)
     guard file.pathExtension == "caf", audio.length == 29 * 16000, audio.fileFormat.sampleRate == rate else {
-        throw AppIssue("Import duration or format mismatch")
+        throw AppIssue("Import mismatch: ext=\(file.pathExtension) frames=\(audio.length) rate=\(audio.fileFormat.sampleRate) expected=\(29 * 16000)")
     }
     let sample = AVAudioPCMBuffer(pcmFormat: audio.processingFormat, frameCapacity: 1024)!
     try audio.read(into: sample, frameCount: 1024)

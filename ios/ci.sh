@@ -11,7 +11,7 @@ case "${1:-}" in
         xcrun --sdk iphoneos --show-sdk-version
         xcrun swiftc -swift-version 5 ios/Core/*.swift ios/Tests/main.swift -o "$out/shiftmate-tests"
         "$out/shiftmate-tests" ios/Core/calendar.json
-        xcrun swiftc -swift-version 5 ios/Core/*.swift ios/App/SoundFiles.swift ios/AudioTests/main.swift -o "$out/sound-tests"
+        xcrun swiftc -target "$(uname -m)-apple-macos15.0" -swift-version 5 ios/Core/*.swift ios/App/SoundFiles.swift ios/AudioTests/main.swift -o "$out/sound-tests"
         "$out/sound-tests"
         ;;
     package)
