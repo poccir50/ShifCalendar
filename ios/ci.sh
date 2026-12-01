@@ -20,7 +20,8 @@ case "${1:-}" in
         ditto "$out/DerivedData/Build/Products/Release-iphoneos/ShiftMate.app" "$stage/Payload/ShiftMate.app"
         app="$stage/Payload/ShiftMate.app"
         test -x "$app/ShiftMate" && test -x "$app/PlugIns/AlarmWidget.appex/AlarmWidget"
-        xcrun lipo -verify_arch arm64 "$app/ShiftMate"
+        xcrun lipo "$app/ShiftMate" -verify_arch arm64
+        xcrun lipo "$app/PlugIns/AlarmWidget.appex/AlarmWidget" -verify_arch arm64
         plutil -extract NSAlarmKitUsageDescription raw "$app/Info.plist"
         (cd "$stage" && /usr/bin/zip -q -r "$out/ShiftMate-2027-unsigned.ipa" Payload)
         unzip -tq "$out/ShiftMate-2027-unsigned.ipa"
@@ -42,6 +43,8 @@ for rt in sorted((s for s in d if ".iOS-" in s),key=lambda s:tuple(map(int,s.spl
         sleep 5
         # terminate succeeds only if launch left a running application.
         xcrun simctl terminate "$udid" "$appid"
+        xcodebuild "${project[@]}" -configuration Debug -destination "platform=iOS Simulator,id=$udid" \
+            -parallel-testing-enabled NO -resultBundlePath "$out/UITests.xcresult" test
         ;;
     *) exit 2 ;;
 esac

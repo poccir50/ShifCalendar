@@ -24,7 +24,7 @@ struct EventsView: View {
                 Button { editing = e } label: { EventRow(event: e) }
             }
         }.navigationTitle("개인 일정")
-        .toolbar { Button { editing = PersonalEvent(day: WorkTime.key(Date()), time: "09:00") } label: { Label("일정 추가",systemImage:"plus") } }
+        .toolbar { Button { editing = PersonalEvent(day: WorkTime.key(Date()), time: "09:00") } label: { Label("일정 추가",systemImage:"plus") }.accessibilityIdentifier("event.add") }
         .sheet(item: $editing) { e in NavigationStack { EventEditor(event: e) } }
     }
 }
@@ -49,7 +49,7 @@ struct EventEditor: View {
     var body: some View {
         Form {
             Section {
-                TextField("일정명", text: $draft.title)
+                TextField("일정명", text: $draft.title).accessibilityIdentifier("event.title")
                 DayField(label: "날짜", key: $draft.day)
                 Toggle("종일", isOn: Binding(get: { draft.time == nil }, set: { on in
                     draft.time = on ? nil : "09:00"; if on { draft.mode = .none }
@@ -77,7 +77,7 @@ struct EventEditor: View {
             ToolbarItem(placement:.confirmationAction) { Button("저장") {
                 saving = true
                 Task { if await store.saveEvent(draft) { dismiss() }; saving = false }
-            }.disabled(saving || draft.title.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) }
+            }.accessibilityIdentifier("event.save").disabled(saving || draft.title.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) }
         }
         .confirmationDialog("연결된 캘린더 일정과 알림도 삭제할까요?",isPresented:$confirming,titleVisibility:.visible) {
             Button("일정 삭제",role:.destructive) { if store.edit({ $0.events.removeAll { $0.id == draft.id } }) { dismiss() } }

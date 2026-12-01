@@ -76,6 +76,7 @@ struct MonthView: View {
                                     .background(color.opacity(0.11), in: RoundedRectangle(cornerRadius: 9))
                                     .overlay { if isToday { RoundedRectangle(cornerRadius: 9).strokeBorder(.primary, lineWidth: 2) } }
                                 }.buttonStyle(.plain)
+                                .accessibilityIdentifier("calendar.day.\(WorkTime.key(day))")
                                 .accessibilityLabel("\(WorkTime.label(day, "M월 d일")), \(info.shift.rawValue), \(info.rules.map(\.name).joined(separator: ", "))")
                             }
                         }
@@ -138,9 +139,11 @@ struct AlarmsView: View {
             Section {
                 Text(store.data.prefs.wake).font(.system(size: 53, weight: .light, design: .rounded)).monospacedDigit()
                 Toggle("주간근무 기상 알람", isOn: Binding(get: { store.data.prefs.wakeEnabled }, set: { on in Task { await store.setEnabled(on) } }))
-                LabeledContent("시스템 알람 권한", value: store.permission)
+                .accessibilityIdentifier("wake.enabled")
+                LabeledContent("시스템 알람 권한") { Text(store.permission).accessibilityIdentifier("alarm.permission") }
                 if store.permission == "거부됨" { Button("아이폰 설정 열기") { if let u = URL(string:UIApplication.openSettingsURLString) { openURL(u) } } }
                 Button { Task { await store.testAlarm() } } label: { Label("15초 뒤 테스트 알람", systemImage:"speaker.wave.2.fill") }
+                    .accessibilityIdentifier("alarm.test")
                     .disabled(store.working || store.loadFailure != nil)
                 Button("예약 상태 새로고침") { store.refresh() }
             } footer: { Text("근무일과 알람 시각은 한국 시간 기준입니다.") }
