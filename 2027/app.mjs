@@ -114,10 +114,11 @@ function calendarGrid() {
     const info = model.info(k), dow = weekday(k);
     if (!info.verified) unknown = true;
     const title = info.company?'회사휴무':info.shift;
+    const cellLabel = info.company ? '<span class="full-label">회사휴무</span><span class="short-label">휴일</span>' : title;
     const cls = ['day-cell', k===today?'today':'', k===selected?'selected':'', dow===0?'sunday':dow===6?'saturday':'', !info.verified?'estimate':''].join(' ');
     const label = dateText(k)+' '+title+(k===today?' · 오늘':'')+(!info.verified?' · 예상':'')+(eventDays.has(k)?' · 개인 일정':'');
     cells.push(`<button class="${cls}" data-date="${k}" aria-label="${label}" aria-pressed="${k===selected}" ${k===today?'aria-current="date"':''}>
-      <span class="number">${Number(k.slice(8))}</span><span class="shift ${shiftClass(info)}">${title}</span>
+      <span class="number">${Number(k.slice(8))}</span><span class="shift ${shiftClass(info)}">${cellLabel}</span>
       ${eventDays.has(k)?'<b class="event-mark" aria-hidden="true"></b>':''}</button>`);
   }
   $('month-title').textContent = monthText(month);

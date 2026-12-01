@@ -1,5 +1,5 @@
 const PREFIX = 'shiftmate-home-2027-';
-const CACHE = PREFIX + 'release-1';
+const CACHE = PREFIX + 'release-2';
 const resources = ['./', './index.html', './style.css', './app.mjs', './model.mjs', './calendar.json',
   './manifest.webmanifest', './assets/icons.css', './assets/icons.woff2', './assets/icon-180.png',
   './assets/icon-192.png', './assets/icon-512.png'];

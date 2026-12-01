@@ -16,9 +16,11 @@ try {
     const layout = await page.evaluate(()=>({
       overflow:document.documentElement.scrollWidth>innerWidth,
       navPosition:getComputedStyle(document.querySelector('.tabs')).position,
-      days:document.querySelectorAll('#grid .day-cell').length
+      days:document.querySelectorAll('#grid .day-cell').length,
+      labelsFit:[...document.querySelectorAll('#grid .shift')].every(label=>
+        label.getBoundingClientRect().width <= label.parentElement.getBoundingClientRect().width)
     }));
-    assert.deepEqual(layout,{overflow:false,navPosition:'fixed',days:31});
+    assert.deepEqual(layout,{overflow:false,navPosition:'fixed',days:31,labelsFit:true});
   }
   await btn('다음 달').click();
   await btn('2월 5일 (금) 회사휴무').click();
