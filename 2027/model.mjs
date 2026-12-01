@@ -42,7 +42,8 @@ export function validate(s) {
   const p = s.prefs;
   requireThat(['A조','B조'].includes(p.team) && ['주간','야간'].includes(p.baseShift)
     && validDay(p.base) && [p.ds,p.de,p.ns,p.ne,p.wake].every(validTime)
-    && p.ds !== p.de && p.ns !== p.ne && typeof p.office === 'boolean', '근무조, 기준일과 근무 시간을 확인해 주세요.');
+    && p.ds !== p.de && p.ns !== p.ne && typeof p.office === 'boolean'
+    && (p.displayName === undefined || (typeof p.displayName === 'string' && p.displayName.trim())), '근무조, 기준일과 근무 시간을 확인해 주세요.');
   requireThat(isObject(s.overrides) && Object.entries(s.overrides).every(([k,v]) => validDay(k) && shifts.includes(v)), '날짜별 근무 변경값을 확인해 주세요.');
   requireThat(isObject(s.ruleChanges) && Object.entries(s.ruleChanges).every(([id,r]) => safeId(id) && (r === null || (validRule(r) && id === r.id))), '회사 달력의 기간과 적용 대상을 확인해 주세요.');
   requireThat(isObject(s.through) && Object.entries(s.through).every(([y,d]) => /^\d{4}$/.test(y) && validDay(d) && d.startsWith(y+'-')), '회사 달력의 확인 완료일을 확인해 주세요.');
@@ -107,6 +108,11 @@ export function readBackup(obj, seed) {
   requireThat(isObject(obj) && isObject(obj.S) && isObject(obj.H) && isObject(obj.E), 'ShiftMate 웹에서 내보낸 JSON 파일을 선택해 주세요.');
   const result = newState(), previous = obj.S;
   for (const k of ['team','base','baseShift','ds','de','ns','ne','wake']) if (previous[k]) result.prefs[k] = previous[k];
+  // The old web app used the team name only as a label. Its reference shift belonged to that team.
+  if (typeof result.prefs.team === 'string' && !['A조','B조'].includes(result.prefs.team.trim())) {
+    if (result.prefs.team.trim()) result.prefs.displayName = result.prefs.team.trim();
+    result.prefs.team = 'A조';
+  } else if (typeof result.prefs.team === 'string') result.prefs.team = result.prefs.team.trim();
   if (result.prefs.team === 'B조') result.prefs.baseShift = result.prefs.baseShift === '주간' ? '야간' : '주간';
   for (const [year, holidays] of Object.entries(obj.H)) {
     requireThat(/^\d{4}$/.test(year) && Array.isArray(holidays), '기존 회사 달력 형식을 확인해 주세요.');

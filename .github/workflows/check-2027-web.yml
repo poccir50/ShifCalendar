@@ -23,8 +23,4 @@ jobs:
       - run: npm ci --prefix tools/iphone-web-check --ignore-scripts
       - run: tools/iphone-web-check/node_modules/.bin/playwright install --with-deps webkit
       - name: Test the home-screen site in mobile WebKit
-        run: |
-          python3 -m http.server 9000 --bind 127.0.0.1 > "$RUNNER_TEMP/shiftmate-http.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          node tools/iphone-web-check/smoke.mjs
+        run: node tools/iphone-web-check/smoke.mjs

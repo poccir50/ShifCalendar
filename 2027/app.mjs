@@ -44,19 +44,21 @@ function persist(change, replacing = false) {
   render();
 }
 function loadState() {
+  let readingLegacy = false;
   try {
     const raw = localStorage.getItem(storeKey);
     if (raw !== null) return validate(JSON.parse(raw));
     const old = ['sm.s','sm.h','sm.e'].map(k=>localStorage.getItem(k));
     if (old.some(v=>v !== null)) {
+      readingLegacy = true;
       const migrated = readBackup({S:JSON.parse(old[0] || '{}'),H:JSON.parse(old[1] || '{}'),E:JSON.parse(old[2] || '{}')},seed);
       localStorage.setItem(storeKey,JSON.stringify(migrated));
       message('기존 ShiftMate의 일정과 설정을 가져왔습니다.');
       return migrated;
     }
   } catch {
-    blockedStorage = true;
-    message('기존 저장 정보를 열 수 없습니다. 설정에서 백업 파일을 복원해 주세요.');
+    blockedStorage = !readingLegacy;
+    message(readingLegacy ? '이전 웹 데이터는 원래 달력에 보관되어 있습니다. 설정에서 백업 파일로 옮길 수 있습니다.' : '저장 정보를 열 수 없습니다. 설정에서 백업 파일을 복원해 주세요.');
   }
   return newState();
 }
@@ -88,7 +90,7 @@ function pickTab(name, write = true) {
 }
 function render() {
   if (!model) return;
-  $('team').textContent = state.prefs.team;
+  $('team').textContent = state.prefs.displayName || state.prefs.team;
   if (tab === 'calendar') renderCalendar();
   else if (tab === 'alarms') renderAlarms();
   else if (tab === 'events') renderEvents();
@@ -166,7 +168,7 @@ function editShift() {
 }
 function renderAlarms() {
   const p=state.prefs, {wakes}=upcoming(model,p,new Date(),8);
-  $('wake-hero').innerHTML=`<div><div class="hero-label">${icon('alarm')}다음 주간 기상</div><div class="hero-time">${wakes.length?p.wake:'—'}</div><div class="hero-note">${wakes.length?dateText(wakes[0])+' · '+p.team:'확정된 주간근무가 없습니다.'}</div></div>`;
+  $('wake-hero').innerHTML=`<div><div class="hero-label">${icon('alarm')}다음 주간 기상</div><div class="hero-time">${wakes.length?p.wake:'—'}</div><div class="hero-note">${wakes.length?dateText(wakes[0])+' · '+esc(p.displayName||p.team):'확정된 주간근무가 없습니다.'}</div></div>`;
   $('wake-list').innerHTML=wakes.length?wakes.map(k=>`<button class="list-row" data-action="show-date" data-key="${k}"><span>${dateText(k)}</span><time>${p.wake}</time></button>`).join(''):'<p class="empty">확인된 주간근무일이 없습니다.</p>';
 }
 function renderEvents() {
@@ -201,19 +203,20 @@ function openEvent(id, day = selected) {
 }
 function renderSettings() {
   const p=state.prefs;
-  const rows=[['근무조',p.team],['주간',workHours('주간',p)],['야간',workHours('야간',p)],['주간 기상',p.wake],['A조 기준일',p.base+' · '+p.baseShift]];
+  const rows=[['근무조',p.displayName||p.team],['주간',workHours('주간',p)],['야간',workHours('야간',p)],['주간 기상',p.wake],['A조 기준일',p.base+' · '+p.baseShift]];
   $('preference-summary').innerHTML='<dl>'+rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>';
   const reviewed = model.verifiedThrough('2027');
   $('company-summary').textContent = reviewed?'2027년 회사 달력 확인 범위 · '+reviewed+'까지':'연도별 휴무와 정상조업 날짜를 관리합니다.';
 }
 function editPrefs() {
   const p=state.prefs, times=[['주간 시작','ds'],['주간 종료','de'],['야간 시작','ns'],['야간 종료','ne']];
-  showSheet('근무조·시간 변경',`<form>${field('근무조','<select name="team">'+options([['A조','A조'],['B조','B조']],p.team)+'</select>')}
+  showSheet('근무조·시간 변경',`<form>${field('근무조','<select name="team">'+options([['A조',p.displayName ? p.displayName+' (A조 주기)' : 'A조'],['B조','B조']],p.team)+'</select>')}
     <div class="pair">${times.map(([l,k])=>field(l,input('time',k,p[k],'required'))).join('')}</div>
     ${field('주간 기상',input('time','wake',p.wake,'required'))}
     <div class="pair">${field('교대 기준일',input('date','base',p.base,'required'))}${field('기준 주의 A조','<select name="baseShift">'+options([['주간','주간'],['야간','야간']],p.baseShift)+'</select>')}</div>
     <label class="check"><input type="checkbox" name="office" ${p.office?'checked':''}>일반직·영업직 휴무도 적용</label><div class="form-actions"><button class="btn primary">설정 저장</button></div></form>`, f=>{
     const prefs=Object.fromEntries(f); prefs.office=f.has('office');
+    if (p.displayName && prefs.team===p.team) prefs.displayName=p.displayName;
     persist(s=>{s.prefs=prefs;}); closeSheet(); message('근무 설정을 저장했습니다.');
   });
 }

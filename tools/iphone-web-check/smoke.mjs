@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {setTimeout as delay} from 'node:timers/promises';
 import {webkit, devices} from 'playwright';
 
 const url = 'http://127.0.0.1:9000/2027/';
 const browser = await webkit.launch();
+const server=spawn('python3',['-m','http.server','9000','--bind','127.0.0.1'],{cwd:new URL('../../',import.meta.url),stdio:'ignore'});
+const stopped=once(server,'exit');
 try {
+  for (let attempt=0;attempt<40;attempt++) {
+    if (await fetch(url).then(r=>r.ok).catch(()=>false)) break;
+    await delay(100);
+  }
   const context = await browser.newContext({...devices['iPhone 14 Pro'], locale:'ko-KR', timezoneId:'Asia/Seoul'});
   const page = await context.newPage();
   const errors = [];
@@ -43,16 +52,25 @@ try {
   assert.match(await page.getByRole('link',{name:'A조 근무표 구독'}).getAttribute('href'),/^webcal:/);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
-  await context.setOffline(true);
-  await page.reload();
-  await page.getByRole('heading',{name:'기상 알람'}).waitFor();
-  await btn('캘린더').click();
-  await page.getByRole('button',{name:/1월 11일 .*주간.*개인 일정/}).waitFor();
-  await page.emulateMedia({colorScheme:'dark'});
-  const dark = await page.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+  const cached = await page.evaluate(async()=>Boolean(await caches.match(new URL('index.html',location.href).href)));
+  assert.ok(cached,'the home-screen page was cached');
+  // Stop the origin and start a new browser tab, as on a later home-screen launch.
+  server.kill('SIGTERM');
+  await stopped;
+  await assert.rejects(fetch(url));
+  await page.close();
+  const reopened=await context.newPage();
+  reopened.on('pageerror',e=>errors.push(e.message));
+  await reopened.goto(url+'?date=2027-01-11#alarms');
+  await reopened.getByRole('heading',{name:'기상 알람'}).waitFor();
+  await reopened.getByRole('button',{name:'캘린더',exact:true}).click();
+  await reopened.getByRole('button',{name:/1월 11일 .*주간.*개인 일정/}).waitFor();
+  await reopened.emulateMedia({colorScheme:'dark'});
+  const dark = await reopened.evaluate(()=>getComputedStyle(document.body).backgroundColor);
   assert.equal(dark,'rgb(16, 22, 36)');
   assert.deepEqual(errors,[]);
   console.log('PASS · three iPhone widths, company exceptions, persistent events, Clock subscription, offline relaunch and dark mode');
 } finally {
+  if (server.exitCode===null && !server.signalCode) server.kill('SIGTERM');
   await browser.close();
 }

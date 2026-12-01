@@ -1,5 +1,5 @@
 const PREFIX = 'shiftmate-home-2027-';
-const CACHE = PREFIX + 'release-2';
+const CACHE = PREFIX + 'release-3';
 const resources = ['./', './index.html', './style.css', './app.mjs', './model.mjs', './calendar.json',
   './manifest.webmanifest', './assets/icons.css', './assets/icons.woff2', './assets/icon-180.png',
   './assets/icon-192.png', './assets/icon-512.png'];
@@ -24,6 +24,7 @@ self.addEventListener('fetch',event=>{
   const isPage = event.request.mode==='navigate';
   const address=new URL(event.request.url);
   address.search='';
+  address.hash='';
   if (!known.has(address.href)) return;
   const key=isPage?url('./index.html'):address.href;
   event.respondWith((async()=>{

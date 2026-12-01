@@ -56,6 +56,7 @@ form{display:grid;gap:13px}label.field,.field-group{display:grid;gap:5px;align-c
 }
 @media(max-width:355px){.head-inner{padding-inline:12px}.hero{padding:13px 11px}.hero-next{padding-left:9px}.hero-label{font-size:.75rem}.legend{gap:3px 6px}.event-mark{right:1px}}
 .short-label{display:none}
+.team-switch{max-width:36%}.team-switch #team{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:500px){.day-cell .full-label{display:none}.day-cell .short-label{display:inline}}
 @media(prefers-color-scheme:dark){
   :root{--page:#101624;--surface:#192233;--subtle:#232e42;--ink:#eef2f9;--muted:#b1bfd3;--line:#344159;--blue:#94b9ff;--blue-soft:#263956;--day:#a0c9ff;--day-bg:#213853;--night:#d7bdff;--night-bg:#39304e;--off:#c0c8d3;--off-bg:#2b3444;--company:#ffb2bb;--company-bg:#4a2e3a;--event:#69cfb6}

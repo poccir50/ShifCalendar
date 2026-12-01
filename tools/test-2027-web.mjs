@@ -52,6 +52,9 @@ test('legacy backups preserve schedules and official conditional holidays', () =
   assert.equal(calendar.info('2027-04-06').shift,'휴무');
   assert.equal(data.events[0].lead,30);
   assert.deepEqual(readBackup({format:'ShiftMate-Web-2027-v1',data},seed),data);
+  const custom=readBackup({S:{team:'현장조',baseShift:'야간'},H:{},E:{}},seed);
+  assert.equal(custom.prefs.displayName,'현장조');
+  assert.equal(roster(seed,custom).info('2026-08-10').shift,'야간');
   assert.throws(()=>validate({...data,overrides:{'2027-02-29':'주간'}}));
 });
 
