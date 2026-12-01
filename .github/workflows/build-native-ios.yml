@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: shiftmate-ios-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
-      - name: Check toolchain and run schedule tests
+      - name: Check toolchain, schedule rules and audio conversion
         run: bash ios/ci.sh test
       - name: Build unsigned iPhone application and widget
         run: bash ios/ci.sh package

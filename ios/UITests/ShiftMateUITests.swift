@@ -40,29 +40,39 @@ final class ShiftMateUITests: XCTestCase {
 
     func test02AlarmPermissionAndRealSystemReservations() throws {
         app.tabBars.buttons["알람"].tap()
-        let toggle = app.switches["wake.enabled"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
-        toggle.tap()
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let dialog = springboard.alerts.firstMatch
-        if dialog.waitForExistence(timeout: 4) {
-            let allow = dialog.buttons.matching(NSPredicate(format: "label IN %@", ["허용", "Allow", "OK", "확인"])).firstMatch
-            XCTAssertTrue(allow.exists, "AlarmKit permission dialog: \(dialog.debugDescription)")
-            allow.tap()
-        }
-        // Assert an OS-backed booking is visible. Test installs can run after the published year.
-        if !app.staticTexts["허용됨"].waitForExistence(timeout: 10) {
-            throw XCTSkip("이 시뮬레이터에서 AlarmKit 권한을 획득할 수 없습니다. 기기 시험이 필요합니다.")
-        }
-        let test = app.buttons["alarm.test"]
-        let ready = NSPredicate(format:"enabled == true")
-        expectation(for: ready, evaluatedWith: test)
+        let button = app.buttons["alarm.test"]
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        let ready = NSPredicate(format: "enabled == true")
+        expectation(for: ready, evaluatedWith: button)
         waitForExpectations(timeout: 35)
-        test.tap()
-        let result = app.alerts["ShiftMate"]
-        XCTAssertTrue(result.waitForExistence(timeout: 12))
-        XCTAssertTrue(result.staticTexts.matching(NSPredicate(format:"label CONTAINS %@", "15초 테스트를 예약했습니다")).firstMatch.exists,
-                      "AlarmKit scheduling response: \(result.debugDescription)")
-        result.buttons["확인"].tap()
+        button.tap()
+
+        // Depending on the runtime, the system permission sheet is exposed through
+        // SpringBoard or the foreground app. Grant only the normal OS prompt.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let accept = NSPredicate(format: "label IN %@", ["허용", "알람 허용", "Allow", "Allow Alarms", "Allow Notifications"])
+        let until = Date().addingTimeInterval(22)
+        var response: XCUIElement?
+        repeat {
+            let result = app.alerts["ShiftMate"]
+            if result.exists { response = result; break }
+            for owner in [springboard, app] {
+                let allow = owner.buttons.matching(accept).firstMatch
+                if allow.exists && allow.isHittable { allow.tap(); break }
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+        } while Date() < until
+
+        guard let response else {
+            XCTFail("Alarm result missing. App: \(app.debugDescription) SpringBoard: \(springboard.debugDescription)")
+            return
+        }
+        let message = response.staticTexts.allElementsBoundByIndex.map { $0.label }.joined(separator: " ")
+        print("ALARMKIT DEVICE RESPONSE: " + message)
+        if message.contains("설정에서") || message.contains("허용해 주세요") {
+            throw XCTSkip("시뮬레이터의 AlarmKit 권한 응답: " + message)
+        }
+        XCTAssertTrue(message.contains("15초 테스트를 예약했습니다"), "System scheduling response: " + message)
+        response.buttons["확인"].tap()
     }
 }

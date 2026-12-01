@@ -46,9 +46,9 @@
 | 방식 | 비용과 사용 기한 | 사용자에게 필요한 일 |
 | --- | --- | --- |
 | Windows + AltStore Classic + 무료 Apple 계정 | 무료 서명은 발급 후 7일. 개인 기기당 설치 앱 3개, 등록 App ID 10개 제한이 적용됩니다. | 7일이 지나기 전에 PC에서 AltServer를 실행하고 같은 Wi-Fi 또는 USB 상태로 AltStore → My Apps → **Refresh All**. 앱·위젯의 만료 표시를 확인합니다. |
-| TestFlight | 일반 Apple Developer Program 연 US$99. 한국 결제 금액은 등록 화면에 표시됩니다. 베타 빌드는 업로드 후 최대 90일입니다. | 멤버십 및 인증서·프로파일 승인, App Store Connect 앱 등록, 새 서명 빌드 업로드와 정기 갱신이 필요합니다. |
+| TestFlight | 일반 Apple Developer Program 연 US$99. 2026년 12월 1일 확인한 한국 Apple Developer 앱 내 구입 가격은 연 129,000원입니다. 베타 빌드는 업로드 후 최대 90일입니다. | 멤버십 및 인증서·프로파일 승인, App Store Connect 앱 등록, 새 서명 빌드 업로드와 정기 갱신이 필요합니다. |
 | App Store | 같은 유료 멤버십과 Apple 심사가 필요합니다. 일반 배포본에는 무료 서명의 주간 갱신이나 TestFlight 빌드의 90일 기한이 적용되지 않습니다. | 실기기 검증 후 장기간 사용할 때 선택할 수 있습니다. 심사 승인이나 배포 완료는 별도 단계입니다. |
 
 **서명 갱신과 알람 보충은 별개입니다.** 무료 설치는 매주 **Refresh All**로 서명을 갱신하고, 이어서 **ShiftMate → 알람**을 한 번 열어 다음 날짜까지 예약됐는지 확인하세요. 같은 계정으로 업데이트하고, 앱을 지우기 전에는 앱 설정에서 백업하세요. 공개 저장소의 표준 GitHub Actions macOS 러너 사용은 무료입니다.
 
-[AltStore 갱신](https://faq.altstore.io/altstore-classic/your-altstore) · [Apple 멤버십 비용](https://developer.apple.com/kr/programs/enroll/) · [TestFlight 테스트 기한](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) · [GitHub Actions 요금](https://docs.github.com/en/actions/concepts/billing-and-usage)
+[AltStore 갱신](https://faq.altstore.io/altstore-classic/your-altstore) · [Apple 멤버십 비용](https://developer.apple.com/kr/programs/enroll/) · [한국 App Store 멤버십 가격](https://apps.apple.com/kr/app/apple-developer/id640199958) · [TestFlight 테스트 기한](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) · [GitHub Actions 요금](https://docs.github.com/en/actions/concepts/billing-and-usage)

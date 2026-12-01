@@ -11,6 +11,8 @@ case "${1:-}" in
         xcrun --sdk iphoneos --show-sdk-version
         xcrun swiftc -swift-version 5 ios/Core/*.swift ios/Tests/main.swift -o "$out/shiftmate-tests"
         "$out/shiftmate-tests" ios/Core/calendar.json
+        xcrun swiftc -swift-version 5 ios/Core/*.swift ios/App/SoundFiles.swift ios/AudioTests/main.swift -o "$out/sound-tests"
+        "$out/sound-tests"
         ;;
     package)
         xcodebuild "${project[@]}" -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
