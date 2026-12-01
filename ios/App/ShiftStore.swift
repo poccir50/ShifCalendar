@@ -39,7 +39,8 @@ struct BackupDocument: FileDocument {
         queue = AlarmQueue(ledger: ledger) { updated in
             if let bytes = try? JSONEncoder().encode(updated) { defaults.set(bytes, forKey: "shiftmate.2027.alarmLedger") }
         }
-        legacyIDs = Set((defaults.stringArray(forKey: "shiftmate.alarmIDs") ?? []).compactMap(UUID.init(uuidString:)))
+        let previousIDs = Set((defaults.stringArray(forKey: "shiftmate.alarmIDs") ?? []).compactMap(UUID.init(uuidString:)))
+        legacyIDs = previousIDs
         let seedURL = Bundle.main.url(forResource: "calendar", withExtension: "json")
         seeds = seedURL.flatMap { try? Data(contentsOf: $0) }.flatMap { try? decoder.decode([String:YearSheet].self, from: $0) } ?? [:]
         var initial = WorkState(years: seeds)
@@ -56,15 +57,19 @@ struct BackupDocument: FileDocument {
                FileManager.default.fileExists(atPath: url.path) {
                 initial.prefs.customSound = old; initial.prefs.soundLabel = old; initial.prefs.playCustom = defaults.bool(forKey: "shiftmate.useCustomSound")
             }
-            if !legacyIDs.isEmpty, let prior = try? AlarmManager.shared.alarms {
+            if !previousIDs.isEmpty, let prior = try? AlarmManager.shared.alarms {
                 initial.prefs.wakeEnabled = prior.contains { alarm in
-                    guard legacyIDs.contains(alarm.id), case .fixed(let date)? = alarm.schedule else { return false }
+                    guard previousIDs.contains(alarm.id), case .fixed(let date)? = alarm.schedule else { return false }
                     return WorkTime.clock(date) == initial.prefs.wake && Roster(initial).info(date).shift == .day
                 }
             }
         }
         data = initial
         loadFailure = failure
+        if failure == nil && !FileManager.default.fileExists(atPath: location.path) {
+            do { try replace(initial) }
+            catch { loadFailure = "초기 데이터를 저장하지 못했습니다. " + error.localizedDescription }
+        }
     }
     func replace(_ next: WorkState, recovering: Bool = false) throws {
         if let loadFailure, !recovering { throw AppIssue(loadFailure) }
