@@ -35,9 +35,10 @@ try {
   await page.getByLabel('사전 알림').selectOption('30');
   await btn('일정 저장').click();
   await btn('일정').click();
-  await page.getByText('저장 점검',{exact:true}).waitFor();
+  const savedEvent=page.getByRole('region',{name:'개인 일정'}).getByRole('button',{name:/저장 점검/});
+  await savedEvent.waitFor();
   await page.reload();
-  await page.getByText('저장 점검',{exact:true}).waitFor();
+  await savedEvent.waitFor();
   await btn('알람').click();
   assert.match(await page.getByRole('link',{name:'A조 근무표 구독'}).getAttribute('href'),/^webcal:/);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
