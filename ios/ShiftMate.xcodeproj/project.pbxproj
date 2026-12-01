@@ -1,0 +1,404 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		8F4D0FB50F220766422EE04D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/CalendarViews.swift";
+			sourceTree = "<group>";
+		};
+		82B1BBD1526190201EB86C27 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/EventViews.swift";
+			sourceTree = "<group>";
+		};
+		906A7A0DA313864AE652F0CB = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/Integrations.swift";
+			sourceTree = "<group>";
+		};
+		330831DE5E0127EF0D25585F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/SettingsViews.swift";
+			sourceTree = "<group>";
+		};
+		6D79137BBA683F1DA1EC6F87 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/ShiftMateApp.swift";
+			sourceTree = "<group>";
+		};
+		708B618FC52B4E4FE5E8A449 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/ShiftStore.swift";
+			sourceTree = "<group>";
+		};
+		929A612773F88F56370DF5E7 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/SystemAlarms.swift";
+			sourceTree = "<group>";
+		};
+		623449A5EA98B29001F3AD73 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Core/AlarmQueue.swift";
+			sourceTree = "<group>";
+		};
+		8C4DD7D2A57A4D966C7278BA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Core/Backup.swift";
+			sourceTree = "<group>";
+		};
+		5382EEA333DB8570B04153BB = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Core/Schedule.swift";
+			sourceTree = "<group>";
+		};
+		BC02EDF3D134C2605BBAE304 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Shared/AlarmMetadata.swift";
+			sourceTree = "<group>";
+		};
+		457F71F44C1E8B4AFEFC267F = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Widget/AlarmWidget.swift";
+			sourceTree = "<group>";
+		};
+		A62973CA1209CD83002708F4 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.json";
+			path = "Core/calendar.json";
+			sourceTree = "<group>";
+		};
+		7A5CCB0147A1F44705D7DBD4 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "App/Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		624A8F936E0903B5DF7F6FC4 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "App/Info.plist";
+			sourceTree = "<group>";
+		};
+		B861BC2F2696217D6987ED25 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Widget/Info.plist";
+			sourceTree = "<group>";
+		};
+		C9DDDBA0230BF32CEF016296 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "ShiftMate.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		5E90632FD45B14EF12337EAC = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = "AlarmWidget.appex";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		8621614C415AEB150875A875 = {
+			isa = "PBXBuildFile";
+			fileRef = 8F4D0FB50F220766422EE04D;
+		};
+		B75CA7C54993424E99393D52 = {
+			isa = "PBXBuildFile";
+			fileRef = 82B1BBD1526190201EB86C27;
+		};
+		84DBF0192457E201F92B4460 = {
+			isa = "PBXBuildFile";
+			fileRef = 906A7A0DA313864AE652F0CB;
+		};
+		6BB1570AD7595DA8241B31CC = {
+			isa = "PBXBuildFile";
+			fileRef = 330831DE5E0127EF0D25585F;
+		};
+		18E97897936E8130DC90891B = {
+			isa = "PBXBuildFile";
+			fileRef = 6D79137BBA683F1DA1EC6F87;
+		};
+		0DBCA9365832294BB2623E31 = {
+			isa = "PBXBuildFile";
+			fileRef = 708B618FC52B4E4FE5E8A449;
+		};
+		8FB42A2284FA17043C6EBBA0 = {
+			isa = "PBXBuildFile";
+			fileRef = 929A612773F88F56370DF5E7;
+		};
+		4171CA45AB1A91FCF89E4FFF = {
+			isa = "PBXBuildFile";
+			fileRef = 623449A5EA98B29001F3AD73;
+		};
+		72D8BD163802ABB83969B580 = {
+			isa = "PBXBuildFile";
+			fileRef = 8C4DD7D2A57A4D966C7278BA;
+		};
+		DAC83844D3AAE12B6302B1CA = {
+			isa = "PBXBuildFile";
+			fileRef = 5382EEA333DB8570B04153BB;
+		};
+		5106AFD9B94DA159F248A43F = {
+			isa = "PBXBuildFile";
+			fileRef = BC02EDF3D134C2605BBAE304;
+		};
+		EEF8FD55F678BAF050D52C14 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (8621614C415AEB150875A875, B75CA7C54993424E99393D52, 84DBF0192457E201F92B4460, 6BB1570AD7595DA8241B31CC, 18E97897936E8130DC90891B, 0DBCA9365832294BB2623E31, 8FB42A2284FA17043C6EBBA0, 4171CA45AB1A91FCF89E4FFF, 72D8BD163802ABB83969B580, DAC83844D3AAE12B6302B1CA, 5106AFD9B94DA159F248A43F);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		679CB254007CC269CBFE9C60 = {
+			isa = "PBXBuildFile";
+			fileRef = BC02EDF3D134C2605BBAE304;
+		};
+		BD68A9DF7E50152DBC10CD92 = {
+			isa = "PBXBuildFile";
+			fileRef = 457F71F44C1E8B4AFEFC267F;
+		};
+		E3235F011A5133CF20C5D8CF = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (679CB254007CC269CBFE9C60, BD68A9DF7E50152DBC10CD92);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39D6B67D0D4C487A52A9484E = {
+			isa = "PBXBuildFile";
+			fileRef = A62973CA1209CD83002708F4;
+		};
+		7326A24A3F8CD9720B810C12 = {
+			isa = "PBXBuildFile";
+			fileRef = 7A5CCB0147A1F44705D7DBD4;
+		};
+		BB9FEB06AEBE3AF1A8689BF2 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (39D6B67D0D4C487A52A9484E, 7326A24A3F8CD9720B810C12);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADEEBAB1AC8C14B655F3DA79 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB1EA9F939ACC40B6A74BC43 = {
+			isa = "PBXBuildFile";
+			fileRef = 5E90632FD45B14EF12337EAC;
+			settings = {
+				ATTRIBUTES = ("RemoveHeadersOnCopy", "CodeSignOnCopy");
+			};
+		};
+		CFFF27C96089B93150F3553B = {
+			isa = "PBXCopyFilesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (FB1EA9F939ACC40B6A74BC43);
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+		};
+		470C14D95C695C5CF4C6B76A = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "26.0";
+				SWIFT_VERSION = "5.0";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_COMPILATION_MODE = "incremental";
+				ENABLE_TESTABILITY = "YES";
+			};
+			name = "Debug";
+		};
+		0D5118B175F7C77743789399 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "26.0";
+				SWIFT_VERSION = "5.0";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				ENABLE_TESTABILITY = "NO";
+			};
+			name = "Release";
+		};
+		3D9126472EB99A9F5312E13E = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (470C14D95C695C5CF4C6B76A, 0D5118B175F7C77743789399);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		3AA84E7466995D8A695E4860 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.poccir50.shiftmatealarm";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "2.0";
+				CURRENT_PROJECT_VERSION = "2";
+				INFOPLIST_FILE = "App/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+			};
+			name = "Debug";
+		};
+		27F92CA5C60B7D3139C2294A = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.poccir50.shiftmatealarm";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "2.0";
+				CURRENT_PROJECT_VERSION = "2";
+				INFOPLIST_FILE = "App/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+			};
+			name = "Release";
+		};
+		99214B20CA4D4B484324BECE = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (3AA84E7466995D8A695E4860, 27F92CA5C60B7D3139C2294A);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		ECE341844A9CF757B7616297 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.poccir50.shiftmatealarm.widget";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "2.0";
+				CURRENT_PROJECT_VERSION = "2";
+				INFOPLIST_FILE = "Widget/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				SKIP_INSTALL = "YES";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+			};
+			name = "Debug";
+		};
+		C6839078A0843592DD344C2B = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.poccir50.shiftmatealarm.widget";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				CODE_SIGN_STYLE = "Automatic";
+				MARKETING_VERSION = "2.0";
+				CURRENT_PROJECT_VERSION = "2";
+				INFOPLIST_FILE = "Widget/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				SKIP_INSTALL = "YES";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+			};
+			name = "Release";
+		};
+		332F297C157B5FAD654C9B76 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (ECE341844A9CF757B7616297, C6839078A0843592DD344C2B);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		D799BAE6088A90139B415FCC = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = C75CD850BB3C61E1ED231A70;
+			remoteInfo = "AlarmWidget";
+		};
+		DE58E2B17C19600779694943 = {
+			isa = "PBXTargetDependency";
+			target = C75CD850BB3C61E1ED231A70;
+			targetProxy = D799BAE6088A90139B415FCC;
+		};
+		316C792C20D40D3D22306C87 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = 99214B20CA4D4B484324BECE;
+			buildPhases = (EEF8FD55F678BAF050D52C14, BB9FEB06AEBE3AF1A8689BF2, CFFF27C96089B93150F3553B);
+			buildRules = ();
+			dependencies = (DE58E2B17C19600779694943);
+			name = "ShiftMate";
+			productName = "ShiftMate";
+			productReference = C9DDDBA0230BF32CEF016296;
+			productType = "com.apple.product-type.application";
+		};
+		C75CD850BB3C61E1ED231A70 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = 332F297C157B5FAD654C9B76;
+			buildPhases = (E3235F011A5133CF20C5D8CF, ADEEBAB1AC8C14B655F3DA79);
+			buildRules = ();
+			dependencies = ();
+			name = "AlarmWidget";
+			productName = "AlarmWidget";
+			productReference = 5E90632FD45B14EF12337EAC;
+			productType = "com.apple.product-type.app-extension";
+		};
+		00C45FD35CB0F9C5F764F070 = {
+			isa = "PBXGroup";
+			children = (C9DDDBA0230BF32CEF016296, 5E90632FD45B14EF12337EAC);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		ADCF10F76EBF2A74473E9DC4 = {
+			isa = "PBXGroup";
+			children = (8F4D0FB50F220766422EE04D, 82B1BBD1526190201EB86C27, 906A7A0DA313864AE652F0CB, 330831DE5E0127EF0D25585F, 6D79137BBA683F1DA1EC6F87, 708B618FC52B4E4FE5E8A449, 929A612773F88F56370DF5E7, 623449A5EA98B29001F3AD73, 8C4DD7D2A57A4D966C7278BA, 5382EEA333DB8570B04153BB, BC02EDF3D134C2605BBAE304, 457F71F44C1E8B4AFEFC267F, A62973CA1209CD83002708F4, 7A5CCB0147A1F44705D7DBD4, 624A8F936E0903B5DF7F6FC4, B861BC2F2696217D6987ED25, 00C45FD35CB0F9C5F764F070);
+			sourceTree = "<group>";
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = "PBXProject";
+			attributes = {
+				BuildIndependentTargetsInParallel = "YES";
+				LastUpgradeCheck = "2600";
+			};
+			buildConfigurationList = 3D9126472EB99A9F5312E13E;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "ko";
+			hasScannedForEncodings = 0;
+			knownRegions = ("ko", "Base", "en");
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			productRefGroup = 00C45FD35CB0F9C5F764F070;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (316C792C20D40D3D22306C87, C75CD850BB3C61E1ED231A70);
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}
